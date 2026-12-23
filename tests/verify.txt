@@ -1,0 +1,162 @@
+# TineMaestro host simulator verification suite
+wait 900
+expect slot 0
+expect page 0
+expect model 0
+expect pickup 0
+expect rocker 0
+expect bark 62
+
+# 1. P00 (Superstition D6): Dual-Pickup A-B Out-of-Phase Clavinet funk riff + key-off clack!
+wav clav_d6.wav
+midi 90 34 74
+wait 140
+midi 90 37 64
+midi 90 3B 6E
+midi 90 3E 78
+midi 90 40 7A
+midi 90 43 70
+wait 70
+expect voices 6
+shot screen-home.png
+wait 140
+midi 80 34 00
+midi 80 37 00
+midi 80 3B 00
+midi 80 3E 00
+midi 80 40 00
+midi 80 43 00
+wait 380
+wavstop
+expect peak_db_min -26
+
+# 2. P01 (Up On Cripple): Clavinet D6 + Mu-Tron III Envelope Auto-Wah!
+midi C0 01 00
+wait 50
+expect slot 1
+expect model 0
+wav clav_wah.wav
+midi 90 34 76
+wait 160
+midi 80 34 00
+midi 90 39 74
+wait 160
+midi 80 39 00
+midi 90 3C 78
+wait 160
+midi 80 3C 00
+wait 360
+wavstop
+expect peak_db_min -26
+
+# 3. P16 (Suitcase 73): Fender Rhodes Mk I + Stereo Suitcase Auto-Pan
+midi C0 10 00
+wait 50
+expect slot 16
+expect model 1
+wav rhodes_mki.wav
+midi 90 30 68
+midi 90 37 62
+midi 90 3B 6A
+midi 90 40 6E
+wait 160
+shot screen-rhodes.png
+wait 440
+midi 80 30 00
+midi 80 37 00
+midi 80 3B 00
+midi 80 40 00
+wait 440
+wavstop
+expect peak_db_min -26
+
+# 4. P40 (Classic 200A): Wurlitzer 200A Electrostatic Steel Reed + Optical Vibrato
+midi C0 28 00
+wait 50
+expect slot 40
+expect model 3
+wav wurli_200a.wav
+midi 90 39 72
+midi 90 3C 6C
+midi 90 40 70
+midi 90 43 6E
+wait 520
+midi 80 39 00
+midi 80 3C 00
+midi 80 40 00
+midi 80 43 00
+wait 420
+wavstop
+expect peak_db_min -26
+
+# 5. P50 (CP-80 Grand): Yamaha CP-80 Electric Grand Dual-String Piezo Waveguide
+midi C0 32 00
+wait 50
+expect slot 50
+expect model 4
+wav cp80_grand.wav
+midi 90 30 6E
+midi 90 37 68
+midi 90 3C 6C
+midi 90 40 6A
+wait 540
+midi 80 30 00
+midi 80 37 00
+midi 80 3C 00
+midi 80 40 00
+wait 440
+wavstop
+expect peak_db_min -26
+
+# 6. Inspect CLAV/MECH page, switch pickup on ALGO, save to U02 (slot 58) & reboot!
+midi C0 00 00
+wait 50
+turn ALGO 1
+wait 60
+expect pickup 1
+expect dirty 1
+tap EDIT
+wait 60
+expect page 1
+shot screen-mech.png
+
+tap SAVE
+wait 50
+expect savemode 1
+turn PRESET 2
+turn K1 2
+wait 50
+shot screen-save.png
+tap SAVE
+wait 80
+expect savemode 0
+expect dirty 0
+expect slot 58
+reboot
+wait 900
+expect slot 58
+expect pickup 1
+
+# 7. SEQ bank toggle -> Factory P02 (Funky D6 Dry) untouched!
+tap SEQ
+wait 60
+expect slot 2
+expect model 0
+
+# 8. Built-in funk Clavinet demo + MIDI CC74 Auto-Wah sweep
+midi C0 00 00
+wait 40
+tap PLAY
+wait 60
+expect demo 1
+wav demo.wav
+wait 940
+wavstop
+expect peak_db_min -26
+tap PLAY
+wait 40
+expect demo 0
+
+midi B0 4A 64
+wait 40
+expect wah_amt 100

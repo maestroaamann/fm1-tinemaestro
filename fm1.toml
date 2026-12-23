@@ -1,0 +1,20 @@
+# TineMaestro — Electromechanical Clavinet D6, Rhodes, Wurlitzer 200A & CP-80 Synth for M-VAVE FM-1
+name = "TINEMAESTRO"
+id_prefix = "FM-1_74"
+author = "Maestro Aamann"
+licence = "MPL-2.0"
+tagline = "Authentic physical-modeling Hohner Clavinet D6 (dual-pickup waveguide, key-off clack, yarn mute, auto-wah), Rhodes Mk I/II, Wurlitzer 200A, and CP-80"
+description = "Six-voice electromechanical keyboard synthesizer for M-VAVE FM-1 featuring a true dual-pickup fractional-delay waveguide Hohner Clavinet D6 (in-phase and out-of-phase comb filtering, tangent snap, mechanical key-off clack, continuous yarn mute bar, and 4 rocker EQ filters), asymmetric magnetic-pickup Fender Rhodes Mk I and Dyno Mk II, electrostatic steel-reed Wurlitzer 200A, and piezo-string CP-80 Electric Grand, plus Mu-Tron envelope auto-wah, 4-stage optical phaser, Suitcase stereo autopan, 56 studio presets, and 64 user slots."
+tags = ["synth", "midi", "chords", "experimental"]
+install = "https://github.com/maestroaamann/fm1-tinemaestro/releases/latest"
+repo = "https://github.com/maestroaamann/fm1-tinemaestro"
+screenshot = "docs/img/screen-home.png"
+
+sources = ["dsp/tm_dsp.c"]
+include = ["dsp"]
+o2 = ["dsp/tm_dsp.c"]
+
+ble = true
+ble_stack = "own"
+ble_pairing = true
+companion = true

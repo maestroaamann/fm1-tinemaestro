@@ -1,0 +1,20 @@
+name: release
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+jobs:
+  build:
+    uses: zvenson/fm1-build/.github/workflows/build.yml@v2
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    with:
+      build: ./build.sh --release "${GITHUB_REF_NAME#v}"
+      packages: build/*.fwsc
+      test: |
+        python3 /tmp/fm1-base/tools/build.py "$PWD" --host
+        ./build/host/tinemaestro_host ./tests/verify.txt ./build/host

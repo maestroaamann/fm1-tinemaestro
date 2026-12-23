@@ -1,0 +1,10 @@
+{
+  "displayname": "TineMaestro",
+  "what": "Authentic electromechanical keyboard synth featuring a dual-pickup waveguide Hohner Clavinet D6 with key-off clack and yarn mute, Fender Rhodes Mk I and Dyno Mk II, Wurlitzer 200A, CP-80, auto-wah, phaser, Suitcase autopan, 56 presets, and 64 user slots.",
+  "author": "Maestro Aamann",
+  "kinds": [
+    "synth"
+  ],
+  "image": "docs/img/screen-home.png",
+  "color": "#DF9B46"
+}

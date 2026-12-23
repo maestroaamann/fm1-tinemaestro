@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "id": "tinemaestro",
+  "name": "TineMaestro",
+  "author": "Maestro Aamann",
+  "license": "MPL-2.0",
+  "tagline": "Authentic physical-modeling Hohner Clavinet D6 (dual-pickup waveguide, key-off clack, yarn mute, auto-wah), Rhodes Mk I/II, Wurlitzer 200A, and CP-80",
+  "description": "Six-voice electromechanical keyboard synthesizer for M-VAVE FM-1 featuring a true dual-pickup fractional-delay waveguide Hohner Clavinet D6 (in-phase and out-of-phase comb filtering, tangent snap, mechanical key-off clack, continuous yarn mute bar, and 4 rocker EQ filters), asymmetric magnetic-pickup Fender Rhodes Mk I and Dyno Mk II, electrostatic steel-reed Wurlitzer 200A, and piezo-string CP-80 Electric Grand, plus Mu-Tron envelope auto-wah, 4-stage optical phaser, Suitcase stereo autopan, 56 studio presets, and 64 user slots.",
+  "tags": ["synth", "midi", "chords", "experimental"],
+  "install": "https://github.com/maestroaamann/fm1-tinemaestro/releases/latest",
+  "source": "https://github.com/maestroaamann/fm1-tinemaestro",
+  "screenshot": "docs/img/screen-home.png",
+  "hardware": {
+    "models": ["FM-1"],
+    "flash": ["856014", "B36014"],
+    "features": ["bluetooth-midi", "usb-audio-in", "usb-audio-out", "velocity", "pressure", "screen-reader", "companion"]
+  }
+}
